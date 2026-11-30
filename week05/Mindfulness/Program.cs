@@ -1,5 +1,6 @@
+// To exceed requirements, I added another class, GratitudeActivity.
+
 using System;
-using System.Threading.Tasks.Dataflow;
 
 class Program
 {
@@ -42,7 +43,7 @@ class Program
                 gratitude.GuideGratitude();
             }
 
-            else 
+            else
             {
                 break;
             }
