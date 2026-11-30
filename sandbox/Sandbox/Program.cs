@@ -4,21 +4,38 @@ class Program
 {
     static void Main(string[] args)
     {
-        // code for Vehicle
-        Console.WriteLine("Learning about base dot, virtual/override, and base dot inside override");
-        List<Vehicle> vehicles = new List<Vehicle>();
-        Bicycle bike = new Bicycle("Trail Bike", 30);
-        Truck truck = new Truck("Hauler", 90, 5000);
-        Vehicle vehicle = new Vehicle("Generic", 50);
-        vehicles.Add(bike);
-        vehicles.Add(truck);
-        vehicles.Add(vehicle);
+        // code for Bird aviary
+        Sparrow sparrow = new Sparrow("Asian Sparrow");
+        Owl owl = new Owl("Snowy Owl");
+        Peacock peacock = new Peacock("Indian Peafowl");
 
-        foreach (Vehicle v in vehicles)
+        List<Bird> birds = new List<Bird>();
+        birds.Add(sparrow);
+        birds.Add(owl);
+        birds.Add(peacock);
+
+        foreach(Bird bird in birds)
         {
-            Console.WriteLine(v.Describe());
+            Console.WriteLine(bird.GetSeasonActivity("winter"));
         }
-        Console.WriteLine(bike.ParentVersion());
+        
+        
+        
+        // code for Vehicle
+        // Console.WriteLine("Learning about base dot, virtual/override, and base dot inside override");
+        // List<Vehicle> vehicles = new List<Vehicle>();
+        // Bicycle bike = new Bicycle("Trail Bike", 30);
+        // Truck truck = new Truck("Hauler", 90, 5000);
+        // Vehicle vehicle = new Vehicle("Generic", 50);
+        // vehicles.Add(bike);
+        // vehicles.Add(truck);
+        // vehicles.Add(vehicle);
+
+        // foreach (Vehicle v in vehicles)
+        // {
+        //     Console.WriteLine(v.Describe());
+        // }
+        // Console.WriteLine(bike.ParentVersion());
         
         // code for Flower
         // Rose rose = new Rose("pink", 5);
