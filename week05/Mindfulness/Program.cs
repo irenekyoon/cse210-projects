@@ -1,4 +1,5 @@
 // To exceed requirements, I added another class, GratitudeActivity.
+// I also added more prompts to the Listing and Reflecting prompts lists.
 
 using System;
 
