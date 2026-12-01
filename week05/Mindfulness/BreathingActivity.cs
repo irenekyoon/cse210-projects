@@ -12,13 +12,20 @@ public class BreathingActivity : Activity
         DisplayIntroMessage();
         Console.WriteLine();
         DateTime timeStart = DateTime.Now;
-        DateTime timeStop = timeStart.AddSeconds(GetDuration()); 
+        DateTime timeStop = timeStart.AddSeconds(GetDuration());
         while (DateTime.Now < timeStop)
         {
             Console.Write("Breathe in...");
             DisplayInhaleCount();
-            Console.Write("Now breathe out ...");
-            DisplayExhaleCount();
+            if (DateTime.Now < timeStop)
+            {
+                Console.Write("Now breathe out ...");
+                DisplayExhaleCount();
+            }
+            else
+            {
+                break;
+            }
             Console.WriteLine();
         }
         DisplayEndMessage();

@@ -24,24 +24,28 @@ class Program
             {
                 BreathingActivity breathe = new BreathingActivity("Breathing", "relax by walking you through breathing in and out slowly. Clear your mind and focus on your breathing.");
                 breathe.GuideBreathing();
+                Console.WriteLine();
             }
 
             else if (choice == 2)
             {
                 ReflectingActivity reflect = new ReflectingActivity("Reflecting", "reflect on times in your life when you have shown strength and resilience. This will help you recognize the power ou have and how you can use it in other aspects of your life.");
                 reflect.GuideReflecting();
+                Console.WriteLine();
             }
 
             else if (choice == 3)
             {
                 ListingActivity list = new ListingActivity("Listing", "reflect on the good things in your life by having you list as many things as you can in a certain area.");
                 list.GuideListing();
+                Console.WriteLine();
             }
 
             else if (choice == 4)
             {
                 GratitudeActivity gratitude = new GratitudeActivity("Gratitude", "cultivate gratitude by listing as things that you are truly grateful for.");
                 gratitude.GuideGratitude();
+                Console.WriteLine();
             }
 
             else

@@ -39,6 +39,4 @@ public class GratitudeActivity : Activity
         }
         Console.WriteLine($"You have practiced gratitude {_count} times!");
     }
-
-
 }

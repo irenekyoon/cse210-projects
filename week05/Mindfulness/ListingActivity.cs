@@ -17,7 +17,7 @@ public class ListingActivity : Activity
         Console.WriteLine("List as many responses you can to the following prompt:");
         Console.WriteLine();
         Console.WriteLine($"--- {GetRandomPrompt()} ---");
-        Console.Write("You may begin in:");
+        Console.Write("You may begin in: ");
         DisplayCountdown();
         GetRandomPrompt();
         GetUserList();
@@ -35,7 +35,7 @@ public class ListingActivity : Activity
     public void GetUserList()
     {
         DateTime timeStart = DateTime.Now;
-        DateTime timeStop = timeStart.AddSeconds(GetDuration()); 
+        DateTime timeStop = timeStart.AddSeconds(GetDuration());
         while (DateTime.Now < timeStop)
         {
             Console.Write("> ");
