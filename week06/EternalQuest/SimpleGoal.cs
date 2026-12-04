@@ -9,18 +9,31 @@ public class SimpleGoal : Goal
 
     }
 
+    // public bool GetIsComplete()
+    // {
+    //     return false;
+    // }
+
+    // public void SetIsComplete(bool true)
+    // {
+    //     _isComplete = true;
+    // }
     public override void RecordEvent()
     {
+        Console.WriteLine($"   Congratulations! You have earned {GetPoints()} points.");
+        IsComplete();
 
     }
 
     public override bool IsComplete()
     {
-        return false;
+        Console.WriteLine($"[✔] {GetName()} ({GetDescription()})");
+        _isComplete = true;
+        return _isComplete;
     }
 
     public override string GetStringRep() //provides all goal details to save to file and load later
     {
-        return "";
+        return $"SimpleGoal:{GetName()},{GetDescription()},{GetPoints()},False";
     }
 }

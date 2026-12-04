@@ -13,10 +13,37 @@ public abstract class Goal
         _points = points;
     }
 
-    public virtual void RecordEvent()
+    public string GetName()
     {
-
+        return _shortName;
     }
+
+    public void SetName(string name)
+    {
+        _shortName = name;
+    }
+
+    public string GetDescription()
+    {
+        return _description;
+    }
+    
+    public void SetDescription(string description)
+    {
+        _description = description;
+    }
+
+    public string GetPoints()
+    {
+        return _points;
+    }
+
+    public void SetPoints(string points)
+    {
+        _points = points;
+    }
+
+    public abstract void RecordEvent();
 
     public virtual bool IsComplete()
     {
@@ -25,7 +52,7 @@ public abstract class Goal
 
     public virtual string GetDetailsString() //details of a goal for a displayed list
     {
-        return "";
+        return $"[ ] {_shortName} ({_description})";
     }
 
     public virtual string GetStringRep() //provides all goal details to save to file and load later
