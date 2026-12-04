@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Security.Cryptography.X509Certificates;
 
 public class GoalManager
 {
@@ -41,34 +42,34 @@ public class GoalManager
 
             if (userInt == 1)
             {
-                // Console.WriteLine("Create a New Goal");
                 CreateGoal();
-
+                Console.WriteLine();
             }
 
             else if (userInt == 2)
             {
-
                 ListGoalDetails();
+                Console.WriteLine();
             }
 
             else if (userInt == 3)
             {
-                Console.WriteLine("Save Goals");
-                //SaveGoals();
+                Console.Write("What is the filename for the goal file? ");
+                string file = Console.ReadLine();
+                SaveGoals(file);
             }
 
             else if (userInt == 4)
             {
-                Console.WriteLine("Load Goals");
-                //LoadGoals();
+                Console.Write("What is the filename for the goal file? ");
+                string file = Console.ReadLine();
+                LoadGoals(file);
             }
 
             else if (userInt == 5)
             {
-                //Console.WriteLine("Record an Event");
                 RecordEvent();
-                //Console.WriteLine($"You now have {_score} points");
+                Console.WriteLine();
             }
 
             else
@@ -94,11 +95,6 @@ public class GoalManager
         string userChoice = Console.ReadLine();
         if (userChoice == "1")
         {
-            // string name = "";
-            // string description = "";
-            // string points = "";
-
-
             Console.Write("What is the name of your goal? ");
             _name = Console.ReadLine();
             Console.Write("What is a short description of it? ");
@@ -114,9 +110,6 @@ public class GoalManager
         }
         else if (userChoice == "2")
         {
-            // string name = "";
-            // string description = "";
-            // string points = "";
             Console.Write("What is the name of your goal? ");
             _name = Console.ReadLine();
             Console.Write("What is a short description of it? ");
@@ -129,12 +122,6 @@ public class GoalManager
 
         else if (userChoice == "3")
         {
-            // string name = "";
-            // string description = "";
-            // string points = "";
-            // int target = 0;
-            // int bonus = 0;
-
             Console.Write("What is the name of your goal? ");
             _name = Console.ReadLine();
             Console.Write("What is a short description of it? ");
@@ -154,38 +141,84 @@ public class GoalManager
     // {
     //     SimpleGoal sim = new SimpleGoal(sim.GetName(), sim.GetDescription(), sim.GetPoints());
     //     Console.WriteLine(sim.GetName());
-
-        
     // }
 
     public void ListGoalDetails() //lists details, including ✖ to mark complete
     {
-        // int listNumber = 1;
-        // SimpleGoal simple = new SimpleGoal(_name, _description, _points);
-        // Console.WriteLine(simple.GetDetailsString());
-        
-        // listNumber += 1;
-        // EternalGoal eternal = new EternalGoal(_name, _description, _points);
-        
         int listNumber = 1;
         foreach (Goal g in _goals)
         {
             Console.WriteLine($"{listNumber}. {g.GetDetailsString()} ");
             listNumber += 1;
         }
-
     }
 
-    public void SaveGoals()
+    public void SaveGoals(string file)
     {
+        string filename = file;
 
-
-
+        using (StreamWriter outputFile = new StreamWriter(filename))
+        {
+            foreach (Goal g in _goals)
+            {
+                outputFile.WriteLine(g.GetStringRep());
+            }
+        }
     }
 
-    public void LoadGoals()
+    public void LoadGoals(string file)
     {
+        List<Goal> _goals = new List<Goal>();
 
+        string[] lines = System.IO.File.ReadAllLines(file);
+        foreach (string line in lines)
+        {
+            string[] parts = line.Split(":");
+            string goalClass = parts[0];
+            string attributes = parts[1];
+            if (goalClass == "SimpleGoal")
+            {
+                String[] parts2 = attributes.Split(",");
+                string name = parts2[0];
+                string description = parts2[1];
+                string points = parts2[2];
+                SimpleGoal simple = new SimpleGoal(name, description, points);
+                _goals.Add(simple);
+                simple.SetName(name);
+                simple.SetDescription(description);
+                simple.SetPoints(points);
+            }
+            else if (goalClass == "EternalGoal")
+            {
+                String[] parts2 = attributes.Split(",");
+                string name = parts2[0];
+                string description = parts2[1];
+                string points = parts2[2];
+                EternalGoal eternal = new EternalGoal(name, description, points);
+                _goals.Add(eternal);
+                eternal.SetName(name);
+                eternal.SetDescription(description);
+                eternal.SetPoints(points);
+            }
+            else if (goalClass == "CheckListGoal")
+            {
+                String[] parts2 = attributes.Split(",");
+                string name = parts2[0];
+                string description = parts2[1];
+                string points = parts2[2];
+                string bonus = parts2[3];
+                string target = parts2[4];
+                string amountCompleted = parts2[5];
+                ChecklistGoal checklist = new ChecklistGoal(_name, _description, _points, _target, _bonus);
+                _goals.Add(checklist);
+                checklist.SetName(name);
+                checklist.SetDescription(description);
+                checklist.SetPoints(points);
+                checklist.SetTarget(int.Parse(target));
+                checklist.SetBonus(int.Parse(bonus));
+                checklist.SetAmountCompleted(int.Parse(amountCompleted));
+            }
+        }
     }
 
     public void RecordEvent()
@@ -203,7 +236,6 @@ public class GoalManager
         }
         foreach (Goal g in _goals)
         {
-            //string pointsString = g.GetPoints();
             int points = int.Parse(g.GetPoints());
             _score += points;
         }

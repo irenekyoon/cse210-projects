@@ -1,0 +1,3 @@
+ChecklistGoal:hope,Hope in Jesus Christ that I will be sanctified enough,10,300,2,19
+SimpleGoal:be happy,Think of Jesus Christ and be happy,30,False
+EternalGoal:eternal,work on living eternally,100

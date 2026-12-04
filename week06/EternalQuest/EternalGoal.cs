@@ -10,12 +10,17 @@ public class EternalGoal : Goal
     }
 
     public override void RecordEvent()
+    // marks a simple goal complete 
+    // adds to the number of times a checklist goal has been completed. 
+    // returns the point value (incl bonus) associated with recording the event 
     {
-        Console.WriteLine($"   Congratulations! You have earned {GetPoints()} points.");
+        Console.WriteLine($"Congratulations! You have earned {GetPoints()} points.");
         // Console.WriteLine($"[ ] {GetName()} ({GetDescription()})");
     }
 
     public override bool IsComplete()
+    //return true if the goal is completed. 
+    // The way you determine if a goal is complete is different for each type of goal.
     {
         return false;
     }

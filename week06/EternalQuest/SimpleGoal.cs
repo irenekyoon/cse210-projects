@@ -9,37 +9,41 @@ public class SimpleGoal : Goal
 
     }
 
-    // public bool GetIsComplete()
-    // {
-    //     return false;
-    // }
-
-    // public void SetIsComplete(bool true)
-    // {
-    //     _isComplete = true;
-    // }
     public override void RecordEvent()
     // marks a simple goal complete 
     // adds to the number of times a checklist goal has been completed. 
     // returns the point value (incl bonus) associated with recording the event 
     {
-        Console.WriteLine($"[x] {GetName()} ({GetDescription()})");
-        Console.WriteLine($"   Congratulations! You have earned {GetPoints()} points.");
-        IsComplete();
+        //Console.WriteLine($"[x] {GetName()} ({GetDescription()})");
+        Console.WriteLine($"Congratulations! You have earned {GetPoints()} points.");
+        _isComplete = true;
 
     }
 
     public override bool IsComplete()
-    //return true if the goal is completed. 
+    // return true if the goal is completed. 
     // The way you determine if a goal is complete is different for each type of goal.
     {
-        if ()
+        if (_isComplete == true)
         {
-            _isComplete = true;
             return _isComplete;
         }
+        else
+        {
+            return false;
+        }
     }
-
+    public override string GetDetailsString()
+    {
+        if (_isComplete == false)
+        {
+            return base.GetDetailsString();
+        }
+        else
+        {
+            return $"[x] {GetName()} ({GetDescription()})";
+        }
+    }
     public override string GetStringRep() //provides all goal details to save to file and load later
     {
         return $"SimpleGoal:{GetName()},{GetDescription()},{GetPoints()},False";
