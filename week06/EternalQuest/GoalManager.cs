@@ -10,6 +10,8 @@ public class GoalManager
     private string _name = "";
     private string _description = "";
     private string _points = "";
+    private int _target = 0;
+    private int _bonus = 0;
 
     public GoalManager()
     {
@@ -78,10 +80,7 @@ public class GoalManager
 
     public void DisplayPointsInfo() //displays current points just before menu display
     {
-
         Console.WriteLine($"You have {_score} points.");
-
-
     }
 
     public void CreateGoal()
@@ -115,49 +114,59 @@ public class GoalManager
         }
         else if (userChoice == "2")
         {
-            string name = "";
-            string description = "";
-            string points = "";
+            // string name = "";
+            // string description = "";
+            // string points = "";
             Console.Write("What is the name of your goal? ");
-            name = Console.ReadLine();
+            _name = Console.ReadLine();
             Console.Write("What is a short description of it? ");
-            description = Console.ReadLine();
+            _description = Console.ReadLine();
             Console.Write("What is the amount of points associated with this goal? ");
-            points = Console.ReadLine();
-            EternalGoal eternal = new EternalGoal(name, description, points);
+            _points = Console.ReadLine();
+            EternalGoal eternal = new EternalGoal(_name, _description, _points);
             _goals.Add(eternal);
         }
 
         else if (userChoice == "3")
         {
-            string name = "";
-            string description = "";
-            string points = "";
-            int target = 0;
-            int bonus = 0;
+            // string name = "";
+            // string description = "";
+            // string points = "";
+            // int target = 0;
+            // int bonus = 0;
 
             Console.Write("What is the name of your goal? ");
-            name = Console.ReadLine();
+            _name = Console.ReadLine();
             Console.Write("What is a short description of it? ");
-            description = Console.ReadLine();
+            _description = Console.ReadLine();
             Console.Write("What is the amount of points associated with this goal? ");
-            points = Console.ReadLine();
+            _points = Console.ReadLine();
             Console.Write("How many times does this goal need to be accomplished for a bonus? ");
-            target = int.Parse(Console.ReadLine());
+            _target = int.Parse(Console.ReadLine());
             Console.Write("What is the bonus for accomplishing it that many times? ");
-            bonus = int.Parse(Console.ReadLine());
-            ChecklistGoal checklist = new ChecklistGoal(name, description, points, target, bonus);
+            _bonus = int.Parse(Console.ReadLine());
+            ChecklistGoal checklist = new ChecklistGoal(_name, _description, _points, _target, _bonus);
             _goals.Add(checklist);
         }
     }
 
-    public void ListGoalNames() //lists the names of each of the goals
-    {
+    // public void ListGoalNames() //lists the names of each of the goals
+    // {
+    //     SimpleGoal sim = new SimpleGoal(sim.GetName(), sim.GetDescription(), sim.GetPoints());
+    //     Console.WriteLine(sim.GetName());
 
-    }
+        
+    // }
 
-    public void ListGoalDetails() //lists details, including ✔ or ✖ to mark complete
+    public void ListGoalDetails() //lists details, including ✖ to mark complete
     {
+        // int listNumber = 1;
+        // SimpleGoal simple = new SimpleGoal(_name, _description, _points);
+        // Console.WriteLine(simple.GetDetailsString());
+        
+        // listNumber += 1;
+        // EternalGoal eternal = new EternalGoal(_name, _description, _points);
+        
         int listNumber = 1;
         foreach (Goal g in _goals)
         {
