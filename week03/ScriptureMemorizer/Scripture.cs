@@ -22,7 +22,6 @@ public class Scripture
 
     public void HideRandomWords(int numberToHide)
     {
-        string displayVerse = "";
         int numHide = numberToHide;
         List<int> ranList = new List<int>(); // new empty list every round (each time Enter is pressed)
 
@@ -53,12 +52,6 @@ public class Scripture
                 break;
             }
         }
-
-        foreach (Word w in _words)
-        {
-            displayVerse += w.GetDisplayText() + " ";
-        }
-        Console.WriteLine(displayVerse);
     }
     public string GetDisplayText()
     {
@@ -70,7 +63,7 @@ public class Scripture
         {
             displayVerse += w.GetDisplayText() + " ";
         }
-        Console.WriteLine("");
+     
         return displayVerse;
     }
 
