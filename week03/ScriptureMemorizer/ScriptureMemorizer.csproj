@@ -8,8 +8,26 @@
     <Nullable>disable</Nullable>
   </PropertyGroup>
   
-<ItemGroup Condition="'$(Configureation)' == 'Debug'">
-  <None Update="scripture.txt" CopyToOutputDirectory="PreserveNewest" />
+  <ItemGroup>
+    <None Update="scripture.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
+
+
+  <!-- PropertyGroup is like the zoning and permit specs for the lot: rules that apply to the whole project, set before building starts.
+  ItemGroup is like the materials and furnishings:
+      the lumber that becomes the structure (compiled `.cs` files),
+      the curtains carried in as they are (copied files like `scripture.txt`)
+  Metadata is the note on each box for the movers. 
+        `CopyToOutputDirectory` is the note "bring this inside." 
+      Without that note, the curtains stayed in the truck
+
+  None is the item type. The build doesn't compile or process the file; it just keeps track of it. A .txt file is plain data and was already a None item.
+        The word None in my line is how I point to the existing entry. 
+  Update means "find the existing entry for this file and change it."
+  None together with Update says: find the None item named scripture.txt and attach this copy instruction to it.
+  CopyToOutputDirectory="PreserveNewest" is metadata.
+      This label tells the build to copy the file into the output folder (bin\Debug\net10.0). 
+      It fixes the None item just sitting there to one that is copied at build time and able to be used next to the built program in bin\Debug\net10.0.
+  `PreserveNewest` means: during a build, copy the file into the output folder only if the folder doesn't have it yet, or if your original is newer than the copy already there. -->
