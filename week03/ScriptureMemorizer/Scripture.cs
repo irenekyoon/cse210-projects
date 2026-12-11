@@ -39,7 +39,6 @@ public class Scripture
             displayVerse += w.GetDisplayText() + " ";
         }
         Console.WriteLine(displayVerse);
-        IsCompletelyHidden();
     }
     public string GetDisplayText()
     {
@@ -57,6 +56,16 @@ public class Scripture
 
     public bool IsCompletelyHidden()
     {
-        return false;
+        for (int i = 0; i < _words.Count; i++)
+        {
+            if (!_words[i].IsHidden())  // !_words[i].IsHidden() is already true or false on its own
+            //  An 'if' only needs one thing inside its parentheses: something that is true or false. 
+            // It doesn't need to compare two things.
+            {
+                return false;
+            }
+        }
+        return true;
+        // if all words in _words are completely hidden, return true. Else false 
     }
 }

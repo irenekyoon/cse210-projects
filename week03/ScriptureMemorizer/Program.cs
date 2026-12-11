@@ -24,14 +24,17 @@ class Program
             if (response != "quit")
             {
                 Console.Clear();
-                scripture2.HideRandomWords(3);
+                scripture2.HideRandomWords(5);
 
                 Console.WriteLine("Press Enter to continue or type 'quit' to finish.");
             }
             else
             {
                 Console.WriteLine("Thank you. The End");
+                break;              // break to leave loop 
+                // the program ends because nothing comes after the loop
             }
-        } while (scripture2.IsCompletelyHidden() == false);
+        } while (!scripture2.IsCompletelyHidden());  // second version: shorter. Consistent with IsCompletelyHidden();
+        //} while (scripture2.IsCompletelyHidden() == false);  first version
     }
 }
