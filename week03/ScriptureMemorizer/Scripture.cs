@@ -24,16 +24,36 @@ public class Scripture
     {
         string displayVerse = "";
         int numHide = numberToHide;
-        List<int> ranList = new List<int>();
-        Random random = new Random();
+        List<int> ranList = new List<int>(); // new empty list every round (each time Enter is pressed)
 
+        Random random = new Random();
+        for (int i = 0; i < _words.Count; i++) // adds the positions/index of words that are not hidden from former rounds
+        // ie adds the index of each word that's still visible (words hidden in earlier rounds are skipped)
+        {
+            if (!_words[i].IsHidden())
+            {
+                ranList.Add(i);
+            }
+        }
         for (int i = 1; i <= numHide; i++)
         {
-            int indexRandom = random.Next(0, _words.Count);
-            ranList.Add(indexRandom);
-            _words[indexRandom].HideAWord();
+            if (ranList.Count > 0) // lets the loop run when visible words are left. breaks when no visible words are remaining
+            // Otherwise, will get: Exception has occurred: CLR/System.ArgumentOutOfRangeException
+            {
+                int ranListIndex = random.Next(0, ranList.Count); // pick a random line/index in ranList (e.g. [4])
 
+                int wordsListIndex = ranList[ranListIndex]; // read the value stored there (e.g. [4] [int] = 7 means 7 is stored there)
+                _words[wordsListIndex].HideAWord(); // then use that value as the index in _words and hide that word (_words[7])
+
+                ranList.RemoveAt(ranListIndex); // cross that spot off ranList
+                // prevents the same words being chosen within a round
+            }
+            else
+            {
+                break;
+            }
         }
+
         foreach (Word w in _words)
         {
             displayVerse += w.GetDisplayText() + " ";
