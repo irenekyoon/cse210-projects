@@ -24,7 +24,7 @@ public class SimpleGoal : Goal
     // return true if the goal is completed. 
     // The way you determine if a goal is complete is different for each type of goal.
     {
-        if (_isComplete == true)
+        if (_isComplete)
         {
             return _isComplete;
         }
@@ -35,7 +35,7 @@ public class SimpleGoal : Goal
     }
     public override string GetDetailsString()
     {
-        if (_isComplete == false)
+        if (!_isComplete)
         {
             return base.GetDetailsString();
         }
